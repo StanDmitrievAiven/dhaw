@@ -1,143 +1,122 @@
-version: "1"
+version: '1'
 source: DataHub
-url: "https://github.com/StanDmitrievAiven/datahub-as-code"
+url: https://github.com/StanDmitrievAiven/datahub-as-code
 owners:
   users: []
   groups: []
-
 nodes:
-  - name: "Webstore"
-    id: "Webstore"
-    description: >-
-      Business entities, attributes and metadata for the Aiven webstore demo
-      (PG -> Kafka -> ClickHouse -> Dashboard, with DataHub for catalog and lineage).
-    nodes:
-      - name: "Business Entities"
-        id: "Webstore.BusinessEntities"
-        description: "Top-level subjects the webstore manages."
-        terms:
-          - name: "Customer"
-            id: "Webstore.Customer"
-            description: >-
-              An individual who can place orders. Has a name, email and home region.
-          - name: "Product"
-            id: "Webstore.Product"
-            description: >-
-              A sellable item. Has a SKU, category, price (EUR) and inventory level.
-          - name: "Order"
-            id: "Webstore.Order"
-            description: >-
-              A purchase made by a customer. Has a status lifecycle and a total in EUR.
-          - name: "Order Item"
-            id: "Webstore.OrderItem"
-            description: >-
-              A single line within an order: product, quantity, unit price at purchase.
-          - name: "Marketing Campaign"
-            id: "Webstore.Campaign"
-            description: >-
-              A marketing initiative with a region, a date window, and a budget. Attributed
-              to orders whose date and region fall inside the window.
-
-      - name: "Attributes"
-        id: "Webstore.Attributes"
-        description: "Reusable column-level concepts that appear on multiple tables."
-        terms:
-          - name: "Email Address"
-            id: "Webstore.Email"
-            description: "An RFC-5321 email address. Treated as PII."
-          - name: "Personal Name"
-            id: "Webstore.PersonalName"
-            description: "A natural person's display name. Treated as PII."
-          - name: "Region"
-            id: "Webstore.Region"
-            description: >-
-              A geographic bucket (EMEA, AMER, APAC, plus EMEA-* sub-regions). Drives
-              the demo's headline filter.
-          - name: "Revenue (EUR)"
-            id: "Webstore.Revenue"
-            description: >-
-              A monetary value in Euros. Source type Decimal(10,2), serialised to a JSON
-              string by Debezium.
-          - name: "Order Status"
-            id: "Webstore.OrderStatus"
-            description: >-
-              Lifecycle state of an order: pending / processing / shipped / delivered /
-              cancelled.
-          - name: "SKU"
-            id: "Webstore.SKU"
-            description: "Stock Keeping Unit — a unique product identifier."
-          - name: "Quantity"
-            id: "Webstore.Quantity"
-            description: "An integer count of units bought."
-          - name: "Marketing Channel"
-            id: "Webstore.Channel"
-            description: >-
-              Channel the campaign ran on — email, paid_search, social, partner.
-
-      - name: "Privacy"
-        id: "Webstore.Privacy"
-        description: "Privacy-sensitive concepts (PII, regulated data)."
-        terms:
-          - name: "PII"
-            id: "Webstore.PII"
-            description: >-
-              Personally Identifiable Information. Datasets and columns tagged PII require
-              restricted access and downstream masking.
-
-      - name: "CDC Metadata"
-        id: "Webstore.CDCMetadata"
-        description: >-
-          Change-data-capture envelope fields added to every Kafka and ClickHouse row by
-          Debezium's ExtractNewRecordState transform.
-        terms:
-          - name: "Debezium Op"
-            id: "Webstore.DebeziumOp"
-            description: >-
-              Operation code added by ExtractNewRecordState: 'c' (create), 'u' (update),
-              'd' (delete), 'r' (snapshot read).
-          - name: "Source Timestamp"
-            id: "Webstore.SourceTimestamp"
-            description: >-
-              Epoch milliseconds at which the change was committed in PostgreSQL.
-          - name: "Deletion Flag"
-            id: "Webstore.DeletionFlag"
-            description: >-
-              'true' if the row was deleted in the source. ClickHouse FINAL queries filter
-              on this.
-
-      - name: "Sales & Marketing"
-        id: "Webstore.SalesMarketing"
-        description: >-
-          Go-to-market concepts for attributing webstore revenue to campaigns, channels,
-          and regional sales motions (feeds orders_with_campaign and Lightdash dashboards).
-        terms:
-          - name: "Campaign Attribution"
-            id: "Webstore.CampaignAttribution"
-            description: >-
-              Rule that links an order to a marketing campaign when the order date and
-              customer region fall inside the campaign's active window.
-          - name: "Marketing Spend"
-            id: "Webstore.MarketingSpend"
-            description: >-
-              Budget committed to a campaign in EUR (marketing.campaigns.budget_eur).
-              Used for ROMI-style reporting against attributed revenue.
-          - name: "Attributed Revenue"
-            id: "Webstore.AttributedRevenue"
-            description: >-
-              Order line revenue counted toward a campaign after attribution — the numerator
-              in campaign performance dashboards.
-          - name: "Conversion Rate"
-            id: "Webstore.ConversionRate"
-            description: >-
-              Share of sessions or impressions that result in a placed order within the
-              reporting window. Typically aggregated by region and channel.
-          - name: "Sales Region"
-            id: "Webstore.SalesRegion"
-            description: >-
-              Commercial territory used for pipeline and revenue roll-ups (EMEA, AMER, APAC).
-              Aligns with customer.region and campaigns.region in the demo.
-          - name: "Source"
-            id: "Webstore.Source"
-            description: >-
-              Origin of a lead, session, or order — e.g. organic search, paid ads, email, or
-              partner referral. Used with channel and campaign for attribution reporting.
+- name: Webstore
+  id: Webstore
+  description: Business entities, attributes and metadata for the Aiven webstore demo
+    (PG -> Kafka -> ClickHouse -> Dashboard, with DataHub for catalog and lineage).
+  nodes:
+  - name: Business Entities
+    id: Webstore.BusinessEntities
+    description: Top-level subjects the webstore manages.
+    terms:
+    - name: Customer
+      id: Webstore.Customer
+      description: An individual who can place orders. Has a name, email and home
+        region. AAA2332323133
+    - name: Product
+      id: Webstore.Product
+      description: A sellable item. Has a SKU, category, price (EUR) and inventory
+        level.
+    - name: Order
+      id: Webstore.Order
+      description: A purchase made by a customer. Has a status lifecycle and a total
+        in EUR.
+    - name: Order Item
+      id: Webstore.OrderItem
+      description: 'A single line within an order: product, quantity, unit price at
+        purchase.'
+    - name: Marketing Campaign
+      id: Webstore.Campaign
+      description: A marketing initiative with a region, a date window, and a budget.
+        Attributed to orders whose date and region fall inside the window.
+  - name: Attributes
+    id: Webstore.Attributes
+    description: Reusable column-level concepts that appear on multiple tables.
+    terms:
+    - name: Email Address
+      id: Webstore.Email
+      description: An RFC-5321 email address. Treated as PII. DADA
+    - name: Personal Name
+      id: Webstore.PersonalName
+      description: A natural person's display name. Treated as PII.
+    - name: Region
+      id: Webstore.Region
+      description: A geographic bucket (EMEA, AMER, APAC, plus EMEA-* sub-regions).
+        Drives the demo's headline filter.
+    - name: Revenue (EUR)
+      id: Webstore.Revenue
+      description: A monetary value in Euros. Source type Decimal(10,2), serialised
+        to a JSON string by Debezium.
+    - name: Order Status
+      id: Webstore.OrderStatus
+      description: 'Lifecycle state of an order: pending / processing / shipped /
+        delivered / cancelled.'
+    - name: SKU
+      id: Webstore.SKU
+      description: Stock Keeping Unit — a unique product identifier.
+    - name: Quantity
+      id: Webstore.Quantity
+      description: An integer count of units bought.
+    - name: Marketing Channel
+      id: Webstore.Channel
+      description: Channel the campaign ran on — email, paid_search, social, partner.
+  - name: Privacy
+    id: Webstore.Privacy
+    description: Privacy-sensitive concepts (PII, regulated data).
+    terms:
+    - name: PII
+      id: Webstore.PII
+      description: Personally Identifiable Information. Datasets and columns tagged
+        PII require restricted access and downstream masking.
+  - name: CDC Metadata
+    id: Webstore.CDCMetadata
+    description: Change-data-capture envelope fields added to every Kafka and ClickHouse
+      row by Debezium's ExtractNewRecordState transform.
+    terms:
+    - name: Debezium Op
+      id: Webstore.DebeziumOp
+      description: 'Operation code added by ExtractNewRecordState: ''c'' (create),
+        ''u'' (update), ''d'' (delete), ''r'' (snapshot read).'
+    - name: Source Timestamp
+      id: Webstore.SourceTimestamp
+      description: Epoch milliseconds at which the change was committed in PostgreSQL.
+    - name: Deletion Flag
+      id: Webstore.DeletionFlag
+      description: '''true'' if the row was deleted in the source. ClickHouse FINAL
+        queries filter on this.'
+  - name: Sales & Marketing
+    id: Webstore.SalesMarketing
+    description: Go-to-market concepts for attributing webstore revenue to campaigns,
+      channels, and regional sales motions (feeds orders_with_campaign and Lightdash
+      dashboards).
+    terms:
+    - name: Campaign Attribution
+      id: Webstore.CampaignAttribution
+      description: Rule that links an order to a marketing campaign when the order
+        date and customer region fall inside the campaign's active window.
+    - name: Marketing Spend
+      id: Webstore.MarketingSpend
+      description: Budget committed to a campaign in EUR (marketing.campaigns.budget_eur).
+        Used for ROMI-style reporting against attributed revenue.
+    - name: Attributed Revenue
+      id: Webstore.AttributedRevenue
+      description: Order line revenue counted toward a campaign after attribution
+        — the numerator in campaign performance dashboards.
+    - name: Conversion Rate
+      id: Webstore.ConversionRate
+      description: Share of sessions or impressions that result in a placed order
+        within the reporting window. Typically aggregated by region and channel.
+    - name: Sales Region
+      id: Webstore.SalesRegion
+      description: Commercial territory used for pipeline and revenue roll-ups (EMEA,
+        AMER, APAC). Aligns with customer.region and campaigns.region in the demo.
+    - name: Source
+      id: Webstore.Source
+      description: Origin of a lead, session, or order — e.g. organic search, paid
+        ads, email, or partner referral. Used with channel and campaign for attribution
+        reporting.
