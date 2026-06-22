@@ -1,0 +1,59 @@
+# Dataset + column documentation and glossary term links for the 4 CDC tables.
+datasets:
+  customers:
+    description: >-
+      Webstore customers — source-of-truth for who places orders, plus region
+      (drives the EMEA filter on the dashboard).
+    terms: [Webstore.Customer]
+  products:
+    description: >-
+      Webstore product catalog. Mutated continuously by the simulator's restock
+      and reprice actions.
+    terms: [Webstore.Product]
+  orders:
+    description: >-
+      Customer orders. Lifecycle pending → processing → shipped → delivered
+      (with occasional cancellations).
+    terms: [Webstore.Order]
+  order_items:
+    description: >-
+      Line items inside each order. Core of the EMEA top-products query.
+    terms: [Webstore.OrderItem]
+
+columns:
+  customers:
+    id: { description: "Surrogate primary key.", terms: [] }
+    email: { description: "Customer email address.", terms: [Webstore.Email, Webstore.PII] }
+    name: { description: "Customer display name.", terms: [Webstore.PersonalName, Webstore.PII] }
+    region: { description: "Geographic region — EMEA / EMEA-DACH / EMEA-Nordics / EMEA-UKI / AMER / APAC.", terms: [Webstore.Region] }
+    country: { description: "ISO country name.", terms: [Webstore.Region] }
+    created_at: { description: "Time the row was first inserted in the source PG.", terms: [] }
+    updated_at: { description: "Time the row was last touched in the source PG.", terms: [] }
+  products:
+    id: { description: "Surrogate primary key.", terms: [] }
+    sku: { description: "Stock keeping unit (unique).", terms: [Webstore.SKU] }
+    name: { description: "Product display name.", terms: [] }
+    category: { description: "Product category bucket.", terms: [] }
+    price: { description: "Unit price in EUR (Decimal, JSON string via Debezium).", terms: [Webstore.Revenue] }
+    inventory: { description: "Current inventory level.", terms: [] }
+    created_at: { description: "Time the row was first inserted in the source PG.", terms: [] }
+    updated_at: { description: "Time the row was last touched in the source PG.", terms: [] }
+  orders:
+    id: { description: "Surrogate primary key.", terms: [] }
+    customer_id: { description: "Foreign key to customers.id.", terms: [] }
+    status: { description: "Order lifecycle state.", terms: [Webstore.OrderStatus] }
+    total: { description: "Order total in EUR.", terms: [Webstore.Revenue] }
+    region: { description: "Customer region at order time. Drives EMEA filter.", terms: [Webstore.Region] }
+    created_at: { description: "Time the order was placed.", terms: [] }
+    updated_at: { description: "Time of the most recent status change.", terms: [] }
+  order_items:
+    id: { description: "Surrogate primary key.", terms: [] }
+    order_id: { description: "Foreign key to orders.id.", terms: [] }
+    product_id: { description: "Foreign key to products.id.", terms: [] }
+    quantity: { description: "Number of units bought.", terms: [Webstore.Quantity] }
+    unit_price: { description: "Unit price at purchase, in EUR.", terms: [Webstore.Revenue] }
+
+debezium_columns:
+  __op: { description: "Debezium op: c/u/d/r.", terms: [Webstore.DebeziumOp] }
+  __source_ts_ms: { description: "Source commit timestamp (epoch ms).", terms: [Webstore.SourceTimestamp] }
+  __deleted: { description: "'true' if deleted in source; filter in FINAL queries.", terms: [Webstore.DeletionFlag] }

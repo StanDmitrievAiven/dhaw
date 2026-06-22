@@ -1,0 +1,44 @@
+name: Apply DataHub governance
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "glossary/**"
+      - "tags/**"
+      - "domains/**"
+      - "ownership/**"
+      - "bindings/**"
+      - "docs/**"
+      - "structured_properties/**"
+      - "config/**"
+      - "scripts/**"
+      - "recipes/**"
+      - "requirements.txt"
+  workflow_dispatch:
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Ingest business glossary
+        env:
+          DATAHUB_GMS_URL: ${{ secrets.DATAHUB_GMS_URL }}
+          DATAHUB_TOKEN: ${{ secrets.DATAHUB_TOKEN }}
+        run: datahub ingest -c recipes/webstore_glossary.yml
+
+      - name: Apply tags, domains, bindings, ownership, links
+        env:
+          DATAHUB_GMS_URL: ${{ secrets.DATAHUB_GMS_URL }}
+          DATAHUB_TOKEN: ${{ secrets.DATAHUB_TOKEN }}
+        working-directory: scripts
+        run: python apply_governance.py

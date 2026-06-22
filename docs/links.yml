@@ -1,0 +1,12 @@
+# Institutional memory — runbooks and context links on key datasets.
+links:
+  - urn: "urn:li:dataset:(urn:li:dataPlatform:clickhouse,default.orders_enriched,PROD)"
+    entries:
+      - label: "Demo environment handoff"
+        url: "https://github.com/StanDmitrievAiven/DataInnovationSummitDemo/blob/main/DEMO_ENVIRONMENT.md"
+      - label: "Governance as code (this repo)"
+        url: "https://github.com/StanDmitrievAiven/datahub-as-code"
+  - urn: "urn:li:dataset:(urn:li:dataPlatform:clickhouse,default.orders_with_campaign,PROD)"
+    entries:
+      - label: "Campaign attribution model"
+        url: "https://github.com/StanDmitrievAiven/datahub-as-code/blob/main/glossary/webstore.yml"

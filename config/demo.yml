@@ -1,0 +1,28 @@
+# Stable identifiers for the Data Innovation Summit Aiven demo.
+# Override via env for forks: DATAHUB_DBT_PROJECT, etc.
+
+dbt_project: lightdash_webstore
+
+postgres:
+  database: defaultdb
+  webstore_schema: public
+
+kafka:
+  topic_prefix: webshop.public
+
+clickhouse:
+  kafka_service: service_kafka-1b5cb1e7
+  storage_schema: default
+  federated_marketing_db: service_pg-37c7de3b_defaultdb_marketing
+
+webstore_tables:
+  - customers
+  - products
+  - orders
+  - order_items
+
+pii_assets:
+  - customers
+  - customers_clean
+  - orders_enriched
+  - orders_with_campaign

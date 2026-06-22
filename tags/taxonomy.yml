@@ -1,0 +1,40 @@
+# First-class tag entities (urn:li:tag:<id>). Applied to assets via bindings/tag_rules.yml.
+tags:
+  Bronze:
+    name: Bronze
+    description: >-
+      Raw source-of-truth datasets. PostgreSQL OLTP tables and the marketing
+      reference schema.
+    color: "#CD7F32"
+  Silver:
+    name: Silver
+    description: >-
+      Streaming + staging datasets. Kafka topics, ClickHouse Kafka-engine tables,
+      MVs, storage tables, and federated PostgreSQL reads.
+    color: "#9CA3AF"
+  Gold:
+    name: Gold
+    description: >-
+      Curated analytics layer — dbt models, ClickHouse views, and Lightdash BI.
+    color: "#EAB308"
+  Webstore:
+    name: Webstore
+    description: >-
+      OLTP webstore entities and everything derived from customers, products,
+      orders, and order_items.
+    color: "#3B82F6"
+  Marketing:
+    name: Marketing
+    description: >-
+      Marketing reference data and analytics that attribute revenue to campaigns.
+    color: "#8B5CF6"
+  PII:
+    name: PII
+    description: >-
+      Contains personal data. Restricted access; downstream consumers must mask
+      or aggregate.
+    color: "#EF4444"
+  Internal:
+    name: Internal
+    description: Non-personal, internal-use only. Default sensitivity classification.
+    color: "#6B7280"

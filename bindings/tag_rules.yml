@@ -1,0 +1,21 @@
+# Medallion + domain + sensitivity tags on datasets (expanded to concrete URNs in apply script).
+webstore_tables:
+  postgres: { layer: Bronze, domain: Webstore, sensitivity_from_table: true }
+  kafka: { layer: Silver, domain: Webstore, sensitivity_from_table: true }
+  clickhouse_kafka: { layer: Silver, domain: Webstore, sensitivity_from_table: true }
+  clickhouse_mv: { layer: Silver, domain: Webstore, sensitivity_from_table: true }
+  clickhouse_storage: { layer: Silver, domain: Webstore, sensitivity_from_table: true }
+
+marketing:
+  postgres: { tags: [Bronze, Marketing, Internal], domain: Marketing }
+  clickhouse_federated: { tags: [Silver, Marketing, Internal], domain: Marketing }
+
+dbt_gold:
+  layer: Gold
+  sensitivity_from_model: true
+
+lightdash:
+  platform: lightdash
+  base_tags: [Gold, Webstore, Internal]
+  extra_domain_if_urn_contains:
+    campaign: Marketing

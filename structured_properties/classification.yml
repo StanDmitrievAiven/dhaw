@@ -1,0 +1,31 @@
+# Demo structured property — typed governance beyond free-form tags.
+# Requires DataHub 1.5+ with structured properties enabled.
+properties:
+  - qualified_name: demo.data_classification
+    display_name: Data classification
+    description: >-
+      Summit-demo classification enum. Complements PII/Internal tags with a
+      searchable, schema-enforced field.
+    value_type: urn:li:dataType:datahub.string
+    entity_types:
+      - urn:li:entityType:datahub.dataset
+    cardinality: SINGLE
+    allowed_values:
+      - value: public
+        description: Safe for broad internal use
+      - value: internal
+        description: Internal-only operational data
+      - value: confidential
+        description: Customer or revenue data requiring restricted access
+      - value: pii
+        description: Direct identifiers — email, name
+
+assignments:
+  - urn: "urn:li:dataset:(urn:li:dataPlatform:postgres,defaultdb.public.customers,PROD)"
+    values: [pii]
+  - urn: "urn:li:dataset:(urn:li:dataPlatform:clickhouse,default.orders_enriched,PROD)"
+    values: [confidential]
+  - urn: "urn:li:dataset:(urn:li:dataPlatform:clickhouse,default.orders_with_campaign,PROD)"
+    values: [confidential]
+  - urn: "urn:li:dataset:(urn:li:dataPlatform:postgres,defaultdb.marketing.campaigns,PROD)"
+    values: [internal]

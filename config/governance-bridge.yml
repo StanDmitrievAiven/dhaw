@@ -1,0 +1,23 @@
+# GitHub + dhaw integration for governance proposals (I3–I5)
+
+repo: StanDmitrievAiven/dhaw
+default_branch: main
+approval_mode: github  # github | datahub | both
+
+# Map change types to YAML paths (relative to repo root)
+paths:
+  GLOSSARY_TERM_DESCRIPTION: glossary/webstore.yml
+  GLOSSARY_TERM_NAME: glossary/webstore.yml
+  TAG_DEFINITION: tags/taxonomy.yml
+  DOMAIN_DEFINITION: domains/domains.yml
+  DATASET_COLUMN_DESCRIPTION: bindings/dbt_models.yml
+
+# Branch naming: proposal/{id}-{slug}
+branch_prefix: proposal
+
+# Optional: corpuser → GitHub login for merge-on-behalf (I5)
+# identity_map:
+#   urn:li:corpuser:steward: stan-dmitriev
+
+# OIDC: bridge service can accept federated CI tokens when deployed (see DATAHUB_WITH_GIT.md §12.1)
+# oidc_issuer: https://token.actions.githubusercontent.com

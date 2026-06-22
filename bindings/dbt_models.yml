@@ -1,0 +1,128 @@
+models:
+  customers_clean:
+    description: >-
+      Customer dimension with lifetime order metrics. Powers top spenders,
+      active vs dormant, and country splits.
+    terms: [Webstore.Customer]
+    domains: [Webstore]
+    columns:
+      customer_id: { description: "Surrogate primary key.", terms: [] }
+      customer_email: { description: "Customer email.", terms: [Webstore.Email, Webstore.PII] }
+      customer_name: { description: "Customer display name.", terms: [Webstore.PersonalName, Webstore.PII] }
+      customer_region: { description: "Sales region.", terms: [Webstore.Region, Webstore.SalesRegion] }
+      customer_country: { description: "ISO country code.", terms: [Webstore.Region] }
+      account_created_at: { description: "Account creation timestamp.", terms: [] }
+      account_created_date: { description: "Account creation date.", terms: [] }
+      lifetime_orders: { description: "Total orders to date.", terms: [] }
+      lifetime_revenue_eur: { description: "Sum of order totals (EUR).", terms: [Webstore.Revenue, Webstore.AttributedRevenue] }
+      first_order_at: { description: "First order timestamp.", terms: [] }
+      latest_order_at: { description: "Most recent order timestamp.", terms: [] }
+      has_ordered: { description: "1 if at least one order, else 0.", terms: [] }
+
+  products_catalog:
+    description: >-
+      Product catalog with lifetime sales metrics. Top-sellers, categories,
+      inventory vs sold.
+    terms: [Webstore.Product]
+    domains: [Webstore]
+    columns:
+      product_id: { description: "Surrogate primary key.", terms: [] }
+      product_sku: { description: "SKU (unique).", terms: [Webstore.SKU] }
+      product_name: { description: "Product display name.", terms: [] }
+      product_category: { description: "Merchandising category.", terms: [] }
+      list_price_eur: { description: "Current list price (EUR).", terms: [Webstore.Revenue] }
+      inventory_units: { description: "Available stock.", terms: [] }
+      units_sold: { description: "Lifetime units sold.", terms: [Webstore.Quantity] }
+      gross_revenue_eur: { description: "Lifetime gross revenue (EUR).", terms: [Webstore.Revenue] }
+      line_count: { description: "Order lines featuring this product.", terms: [] }
+
+  orders_enriched:
+    description: >-
+      Wide order-line view — one row per line, deduped CDC, tombstone-filtered.
+      Powers most demo dashboards.
+    terms: [Webstore.Order, Webstore.OrderItem]
+    domains: [Webstore]
+    columns:
+      order_item_id: { description: "Order-line PK.", terms: [] }
+      order_id: { description: "Order header PK.", terms: [] }
+      product_id: { description: "FK to products.", terms: [] }
+      quantity: { description: "Units on this line.", terms: [Webstore.Quantity] }
+      unit_price_eur: { description: "Per-unit price (EUR).", terms: [Webstore.Revenue] }
+      line_total_eur: { description: "Line total (EUR).", terms: [Webstore.Revenue, Webstore.AttributedRevenue] }
+      customer_id: { description: "FK to customers.", terms: [] }
+      order_status: { description: "Order lifecycle status.", terms: [Webstore.OrderStatus] }
+      order_region: { description: "Sales region.", terms: [Webstore.Region, Webstore.SalesRegion] }
+      order_total_eur: { description: "Order grand total (EUR).", terms: [Webstore.Revenue] }
+      order_created_at: { description: "Order placement time.", terms: [] }
+      order_created_date: { description: "Order date.", terms: [] }
+      product_sku: { description: "Product SKU.", terms: [Webstore.SKU] }
+      product_name: { description: "Product name.", terms: [] }
+      product_category: { description: "Product category.", terms: [] }
+      product_list_price_eur: { description: "List price (EUR).", terms: [Webstore.Revenue] }
+      customer_email: { description: "Customer email at order time.", terms: [Webstore.Email, Webstore.PII] }
+      customer_name: { description: "Customer name at order time.", terms: [Webstore.PersonalName, Webstore.PII] }
+      customer_region: { description: "Customer region.", terms: [Webstore.Region] }
+      customer_country: { description: "Customer country.", terms: [Webstore.Region] }
+
+  orders_with_campaign:
+    description: >-
+      orders_enriched plus campaign attribution via federated marketing.campaigns.
+      Exposes in_campaign for attributed vs organic revenue.
+    terms: [Webstore.Order, Webstore.OrderItem, Webstore.Campaign, Webstore.CampaignAttribution]
+    domains: [Webstore, Marketing]
+    columns:
+      order_item_id: { description: "Order-line PK.", terms: [] }
+      order_id: { description: "Order header PK.", terms: [] }
+      product_id: { description: "FK to products.", terms: [] }
+      quantity: { description: "Units on this line.", terms: [Webstore.Quantity] }
+      unit_price_eur: { description: "Per-unit price (EUR).", terms: [Webstore.Revenue] }
+      line_total_eur: { description: "Line total (EUR).", terms: [Webstore.Revenue, Webstore.AttributedRevenue] }
+      customer_id: { description: "FK to customers.", terms: [] }
+      order_status: { description: "Order lifecycle status.", terms: [Webstore.OrderStatus] }
+      order_region: { description: "Sales region.", terms: [Webstore.Region, Webstore.SalesRegion] }
+      order_total_eur: { description: "Order grand total (EUR).", terms: [Webstore.Revenue] }
+      order_created_at: { description: "Order placement time.", terms: [] }
+      order_created_date: { description: "Order date.", terms: [] }
+      product_sku: { description: "Product SKU.", terms: [Webstore.SKU] }
+      product_name: { description: "Product name.", terms: [] }
+      product_category: { description: "Product category.", terms: [] }
+      product_list_price_eur: { description: "List price (EUR).", terms: [Webstore.Revenue] }
+      customer_email: { description: "Customer email.", terms: [Webstore.Email, Webstore.PII] }
+      customer_name: { description: "Customer name.", terms: [Webstore.PersonalName, Webstore.PII] }
+      customer_region: { description: "Customer region.", terms: [Webstore.Region] }
+      customer_country: { description: "Customer country.", terms: [Webstore.Region] }
+      campaign_id: { description: "Campaign PK; NULL if no attribution.", terms: [Webstore.Campaign, Webstore.CampaignAttribution] }
+      campaign_name: { description: "Campaign name.", terms: [Webstore.Campaign] }
+      campaign_channel: { description: "Campaign channel.", terms: [Webstore.Channel] }
+      campaign_region: { description: "Campaign target region.", terms: [Webstore.Region] }
+      campaign_country: { description: "Campaign country.", terms: [Webstore.Region] }
+      campaign_discount_pct: { description: "Campaign discount %.", terms: [] }
+      campaign_budget_eur: { description: "Campaign budget (EUR).", terms: [Webstore.MarketingSpend] }
+      campaign_target_revenue_eur: { description: "Campaign revenue target (EUR).", terms: [Webstore.Revenue] }
+      campaign_status: { description: "Campaign lifecycle.", terms: [] }
+      campaign_start_date: { description: "Campaign start.", terms: [] }
+      campaign_end_date: { description: "Campaign end.", terms: [] }
+      campaign_description: { description: "Campaign notes.", terms: [] }
+      in_campaign: { description: "True when order falls in an active campaign window.", terms: [Webstore.CampaignAttribution] }
+
+dbt_sources:
+  - source: webstore
+    table: customers
+    tags: [Bronze, Webstore, PII]
+    domain: Webstore
+  - source: webstore
+    table: products
+    tags: [Bronze, Webstore, Internal]
+    domain: Webstore
+  - source: webstore
+    table: orders
+    tags: [Bronze, Webstore, Internal]
+    domain: Webstore
+  - source: webstore
+    table: order_items
+    tags: [Bronze, Webstore, Internal]
+    domain: Webstore
+  - source: marketing
+    table: campaigns
+    tags: [Bronze, Marketing, Internal]
+    domain: Marketing

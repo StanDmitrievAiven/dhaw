@@ -1,0 +1,13 @@
+# Default ownership stamped on gold datasets (prospect demo — adjust for your org).
+ownership_type: PRODUCER
+rules:
+  - name: dbt_gold_models
+    urn_pattern: "urn:li:dataset:\\(urn:li:dataPlatform:dbt,lightdash_webstore\\."
+    owners:
+      - type: corpuser
+        id: datahub
+  - name: clickhouse_gold_views
+    urn_pattern: "urn:li:dataset:\\(urn:li:dataPlatform:clickhouse,default\\.(customers_clean|products_catalog|orders_enriched|orders_with_campaign),PROD\\)"
+    owners:
+      - type: corpuser
+        id: datahub

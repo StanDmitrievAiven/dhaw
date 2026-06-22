@@ -1,0 +1,24 @@
+dataset:
+  description: >-
+    Marketing campaigns. Source-of-truth in PostgreSQL (`marketing.campaigns`),
+    exposed live in ClickHouse via the Aiven PG → CH service integration — no CDC.
+    Changes in PG are visible on the next dashboard refresh.
+  terms: [Webstore.Campaign]
+
+columns:
+  id: { description: "Campaign primary key (postgres bigserial).", terms: [] }
+  name: { description: "Human-readable campaign name.", terms: [Webstore.Campaign] }
+  region: { description: "Target region — EMEA, AMER, APAC, LATAM, GLOBAL.", terms: [Webstore.Region] }
+  country: { description: "Optional ISO country code.", terms: [Webstore.Region] }
+  channel: { description: "Channel — email, paid_search, social, partner.", terms: [Webstore.Channel] }
+  start_date: { description: "First active day (inclusive).", terms: [] }
+  end_date: { description: "Last active day (inclusive).", terms: [] }
+  discount_pct: { description: "Headline discount during the campaign window.", terms: [] }
+  budget_eur: { description: "Total authorised spend in EUR.", terms: [Webstore.Revenue, Webstore.MarketingSpend] }
+  target_revenue_eur: { description: "Expected revenue target in EUR.", terms: [Webstore.Revenue] }
+  status: { description: "Lifecycle — planned, active, paused, completed.", terms: [] }
+  description: { description: "Free-text campaign notes.", terms: [] }
+  created_at: { description: "Row creation timestamp.", terms: [] }
+  updated_at: { description: "Last-modified timestamp.", terms: [] }
+
+domains: [Marketing]

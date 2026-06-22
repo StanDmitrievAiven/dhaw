@@ -1,0 +1,14 @@
+# Data mesh-style domains (one primary domain per asset via domains aspect).
+domains:
+  Webstore:
+    id: Webstore
+    name: Webstore
+    description: >-
+      End-to-end webstore pipeline — PostgreSQL OLTP, CDC through Kafka, ClickHouse
+      analytics, dbt gold models, and customer-facing dashboards.
+  Marketing:
+    id: Marketing
+    name: Marketing
+    description: >-
+      Campaign reference data and attributed revenue analytics (federated PG reads,
+      orders_with_campaign, campaign dashboards).
